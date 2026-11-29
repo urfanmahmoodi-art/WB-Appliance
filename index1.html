@@ -1,0 +1,1191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Westbound Appliances Repair</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 Inter,sans-serif;background:#f5f7fb;color:#222}
+
+/* SKY-BLUE HEADER */
+header{
+  background:linear-gradient(135deg,#4e5b62,#637982,#a1c2da,#506471);
+  background-size:300% 300%;
+  color:white;
+  text-align:center;
+  padding:32px 15px;
+  box-shadow:0 0 20px rgba(54, 89, 109, 0.45);
+  animation:skyBlueGlow 8s ease-in-out infinite;
+}
+@keyframes skyBlueGlow{
+  0%,100%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+}
+
+/* LARGE ANIMATED BUSINESS LOGO */
+.business-logo{
+  display:block;
+  width:min(420px,90vw);
+  max-height:260px;
+  height:auto;
+  object-fit:contain;
+  margin:0 auto 18px;
+  filter:drop-shadow(0 8px 18px rgba(0,55,105,.25));
+  animation:logoFloat 4s ease-in-out infinite,
+            logoGlow 3s ease-in-out infinite;
+}
+@keyframes logoFloat{
+  0%,100%{transform:translateY(0) rotate(-1deg) scale(1)}
+  50%{transform:translateY(-9px) rotate(1deg) scale(1.025)}
+}
+@keyframes logoGlow{
+  0%,100%{filter:drop-shadow(0 8px 18px rgba(0,55,105,.22))}
+  50%{filter:drop-shadow(0 12px 26px rgba(0,120,210,.45))}
+}
+@media(prefers-reduced-motion:reduce){
+  .business-logo{animation:none}
+}
+
+header h1{
+  font-size:clamp(30px,5vw,48px);
+  margin:0;
+  text-shadow:0 0 8px rgba(255,255,255,.7),0 3px 8px rgba(0,50,100,.4);
+}
+
+nav{position:sticky;top:0;background:white;padding:12px;text-align:center;z-index:5;box-shadow:0 2px 10px #0001}
+nav a{display:inline-block;margin:5px 10px;color:#003b73;font-weight:700;text-decoration:none}
+section{padding:65px 20px}
+.hero,.reviews,.schedule,.why{text-align:center;background:white}
+.hero{background:linear-gradient(#fff,#edf3fa)}
+.hero img{width:100%;max-width:700px;max-height:420px;object-fit:cover;border-radius:16px}
+.hero h2{font-size:clamp(30px,5vw,46px);color:#003b73}
+.hero p{max-width:850px;margin:15px auto;color:#555;font-size:18px}
+.btn,button{display:inline-block;border:0;border-radius:9px;padding:13px 20px;margin:6px;background:#ff9800;color:white;font-weight:700;text-decoration:none;cursor:pointer}
+.green{background:#28a745}
+.blue{background:#003b73}
+.red{background:#b3261e}
+.title{text-align:center;color:#003b73;font-size:clamp(28px,4vw,40px);margin:0 0 28px}
+.grid{display:flex;flex-wrap:wrap;justify-content:center;gap:20px}
+.card{background:white;padding:20px;border-radius:15px;width:min(290px,100%);box-shadow:0 5px 18px #0001}
+.card img{width:100%;height:170px;object-fit:cover;border-radius:10px}
+.card h3,.card h4{color:#003b73}
+.services,.process,.faq,.work{background:#eef3f8}
+.contact{background:#003b73;color:white;text-align:center}
+.contact .title{color:white}
+.contact a{color:#ffe082}
+.form{max-width:650px;margin:auto;display:grid;gap:12px}
+.form input,.form textarea,.form select,.edit input,.edit textarea,.edit select{width:100%;padding:13px;border:1px solid #ccd2da;border-radius:8px;font:inherit}
+.form textarea,.edit textarea{min-height:100px}
+.form label{display:block;text-align:left;font-weight:700;color:#003b73;margin-top:8px}
+.form input[type="file"]{background:#f5f7fb;padding:12px;cursor:pointer}
+.upload-note{font-size:13px;color:#666;margin:0;text-align:left}
+.faq-list{max-width:850px;margin:auto}
+.faq-list details{background:white;margin:10px 0;padding:17px;border-radius:10px}
+.faq-list summary{font-weight:700;color:#003b73;cursor:pointer}
+.work-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;max-width:1100px;margin:auto}
+.work-card{background:white;border-radius:12px;overflow:hidden}
+.work-card img{width:100%;height:220px;object-fit:cover}
+.work-card h3{padding:0 15px;color:#003b73}
+footer{background:#001b38;color:white;padding:40px 6%}
+footer a{color:#ffe082}
+.footgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px;max-width:1100px;margin:auto}
+.footgrid h3{color:#ffd34f}
+.footgrid a{display:block}
+.owner{display:none;background:#eaf0f7;padding:35px 15px}
+.owner.open{display:block}
+.panel{max-width:1100px;margin:auto;background:white;border-radius:15px;padding:24px}
+.panel h2,.panel h3{color:#003b73}
+.panel label{display:block;font-weight:700;color:#003b73;margin:10px 0 5px}
+.panel input,.panel textarea,.panel select{width:100%;padding:11px;border:1px solid #ccd2da;border-radius:8px;font:inherit}
+.tabs{display:flex;flex-wrap:wrap;border-bottom:1px solid #ddd;margin:20px 0}
+.tabs button.active{background:#003b73}
+.tab{display:none}
+.tab.active{display:block}
+.item{border:1px solid #ddd;border-radius:10px;padding:13px;margin:12px 0}
+.status{padding:10px;margin:10px 0;border-radius:8px}
+.ok{background:#e8f7ec;color:#176b32}
+.bad{background:#ffebee;color:#b3261e}
+.adminlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.adminlist img{width:100%;height:130px;object-fit:cover}
+.callfloat{position:fixed;right:15px;bottom:15px;background:#08c84a;color:white;padding:12px 18px;border-radius:30px;text-decoration:none;font-weight:bold;z-index:9}
+
+@media(max-width:700px){
+.footgrid{grid-template-columns:1fr}
+nav a{font-size:13px;margin:4px}
+}
+
+.diagnostic-section{
+  background:linear-gradient(135deg,#e8f2fb,#ffffff);
+  padding:35px 20px;
+  text-align:center;
+}
+
+.diagnostic-box{
+  max-width:750px;
+  margin:auto;
+  padding:30px 22px;
+  background:white;
+  border-radius:16px;
+  box-shadow:0 5px 20px #00000012;
+  border-top:5px solid #003b73;
+}
+
+.diagnostic-box h2{
+  color:#003b73;
+  margin-top:0;
+}
+
+.diagnostic-price{
+  font-size:38px;
+  font-weight:800;
+  color:#003b73;
+  margin:12px 0;
+}
+
+.diagnostic-box p{
+  color:#555;
+  line-height:1.7;
+}
+
+/* APPOINTMENT CONFIRMATION */
+.appointment-success{
+  display:none;
+  max-width:650px;
+  margin:25px auto;
+  padding:30px 20px;
+  background:#e8f7ec;
+  border:1px solid #b7dfc1;
+  border-radius:14px;
+  text-align:center;
+}
+
+.appointment-success h2{
+  color:#176b32;
+  font-size:clamp(25px,4vw,34px);
+  margin:0 0 12px;
+}
+
+.appointment-success p{
+  color:#333;
+  margin:8px 0;
+}
+
+.appointment-success .service-area{
+  font-size:13px;
+  color:#666;
+  margin-top:18px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<img class="business-logo"
+     src="westbound-logo-transparent.png"
+     alt="Westbound Appliances Repair Logo">
+
+<h1>Westbound Appliances Rep<a href="#owner" id="secret" style="color:inherit;text-decoration:none">i</a>r</h1>
+<p id="tagline">Professional Appliance &amp; Home Repair Services</p>
+</header>
+
+<nav>
+<a href="#services">Services</a>
+<a href="#why">Why Us</a>
+<a href="#reviews">Reviews</a>
+<a href="#faq">FAQ</a>
+<a href="#schedule">Schedule</a>
+<a href="#contact">Contact</a>
+<a href="#work">Completed Work</a>
+<a href="#leave-review">Leave Review</a>
+<a id="navcall" href="tel:2792504939">Call Now</a>
+</nav>
+
+<section class="hero">
+<img id="heroimg" src="https://primary.jwwb.nl/public/z/r/w/temp-zydovnxefzlfjipbysie/img_2915-high-u010gd.jpg?enable-io=true&amp;crop=0.8333%3A1&amp;width=532" alt="Appliance repair">
+<h2 id="herotitle">Expert Appliance Repair Services</h2>
+<p id="herodesc">Reliable repair services for refrigerators, washers, dryers, ovens, dishwashers, freezers, microwaves, and more. Fast scheduling and trusted local service.</p>
+<a class="btn" href="#schedule">📅 Schedule Service</a>
+<a class="btn green" id="herocall" href="tel:2792504939">📞 Call 279-250-4939</a>
+<a class="btn" id="herotext" href="sms:2792504939">💬 Text Us</a>
+</section>
+
+<section class="schedule" id="schedule">
+<h2 class="title">Schedule Appointment</h2>
+
+<!-- CUSTOM APPOINTMENT CONFIRMATION -->
+<div id="appointment-success" class="appointment-success">
+  <h2>Thank you for booking your appointment!</h2>
+  <p>Our team will contact you shortly to confirm the details.</p>
+  <p class="service-area">
+    Proudly serving Sacramento, Roseville, and surrounding areas in California.
+  </p>
+</div>
+
+<form class="form" id="appt"
+action="https://formsubmit.co/westbound.appliance@gmail.com"
+method="POST"
+enctype="multipart/form-data">
+
+<input type="hidden" name="_subject" value="New Appliance Repair Appointment">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_next" id="appointment-next">
+
+<input name="email" type="email" placeholder="Your Email Address" required>
+<input name="name" placeholder="Your Name" required>
+<input name="phone" placeholder="Phone Number" required>
+<input name="appliance" placeholder="Appliance Type" required>
+
+<input name="appliance_model" placeholder="Appliance Model (Optional)">
+<input name="serial_number" placeholder="Serial Number (Optional)">
+
+<textarea name="problem" placeholder="Describe the appliance problem" required></textarea>
+
+<label for="picture1">Upload Picture 1 (Optional)</label>
+<input id="picture1" name="picture_1" type="file" accept="image/*">
+
+<label for="picture2">Upload Picture 2 (Optional)</label>
+<input id="picture2" name="picture_2" type="file" accept="image/*">
+
+<label for="picture3">Upload Picture 3 (Optional)</label>
+<input id="picture3" name="picture_3" type="file" accept="image/*">
+
+<p class="upload-note">You can upload up to 3 pictures. Pictures are optional.</p>
+
+<button id="apptbtn" type="submit">Schedule Now</button>
+<p id="apptmsg"></p>
+</form>
+</section>
+
+<section class="diagnostic-section">
+  <div class="diagnostic-box">
+    <h2>Diagnostic &amp; Trip Charge</h2>
+    <div class="diagnostic-price">$65</div>
+    <p>
+      A diagnostic and trip charge applies to each service visit. This fee covers the technician’s time and travel expenses to diagnose the appliance issue. If you proceed with the repair, the diagnostic and trip charge will be waived.
+    </p>
+    <p>
+      Westbound Appliances Repair provides professional appliance
+      repair services in Roseville and surrounding areas.
+      Contact us today to ask about service availability in your area.
+    </p>
+  </div>
+</section>
+
+<section>
+<div class="grid">
+<div class="card"><h3>Available</h3>Fast Appliance Repair Service</div>
+<div class="card"><h3>Open</h3>Scheduling Available Today</div>
+<div class="card"><h3>Same Day</h3>Service Available</div>
+</div>
+</section>
+
+<section class="services" id="services">
+<h2 class="title">Our Services</h2>
+<div class="grid" id="serviceslist"></div>
+</section>
+
+<section class="why" id="why">
+<h2 class="title">Why Choose Us</h2>
+<div class="grid">
+<div class="card"><h3>Experienced Technicians</h3>Professional appliance repair with attention to quality work.</div>
+<div class="card"><h3>Affordable Pricing</h3>Fair prices with honest diagnostics.</div>
+<div class="card"><h3>Fast Scheduling</h3>Quick appointments and same-day service in many areas.</div>
+<div class="card"><h3>Trusted Service</h3>Friendly support and dependable repair solutions.</div>
+</div>
+</section>
+
+<section class="process">
+<h2 class="title">Our Process</h2>
+<div class="grid">
+<div class="card"><h3>1. Contact Us</h3>Call or submit an appointment request.</div>
+<div class="card"><h3>2. Schedule</h3>We contact you to arrange an appointment.</div>
+<div class="card"><h3>3. Repair</h3>Our technician works to get your appliance running again.</div>
+</div>
+</section>
+
+<section class="reviews" id="reviews">
+<h2 class="title">Customer Reviews</h2>
+<div class="grid" id="reviewslist"></div>
+</section>
+
+<section class="faq" id="faq">
+<h2 class="title">Frequently Asked Questions</h2>
+<div class="faq-list" id="faqlist"></div>
+</section>
+
+<section class="contact" id="contact">
+<h2 class="title">Contact Us Today</h2>
+<p id="contactdesc">Call or text us to schedule your appliance repair service.</p>
+<p><a id="phone" href="tel:2792504939">279-250-4939</a></p>
+<p><a id="email" href="mailto:westbound.appliance@gmail.com">westbound.appliance@gmail.com</a></p>
+<p><a id="textlink" href="sms:2792504939">Send a Text Message</a></p>
+</section>
+
+<section id="leave-review" style="background:#eef3f8;text-align:center">
+<div class="card" style="max-width:650px;margin:auto;width:100%">
+<h2 class="title">Leave a Customer Review</h2>
+<form class="form" id="reviewform">
+<input id="rname" placeholder="Your Name" maxlength="60" required>
+<select id="rrating" required>
+<option value="">Choose your rating</option>
+<option value="5">★★★★★ Excellent</option>
+<option value="4">★★★★ Very Good</option>
+<option value="3">★★★ Good</option>
+<option value="2">★★ Fair</option>
+<option value="1">★ Poor</option>
+</select>
+<textarea id="rtext" placeholder="Write about your experience..." maxlength="1000" required></textarea>
+<button id="rsubmit">Submit Review</button>
+<p id="rmsg"></p>
+</form>
+</div>
+</section>
+
+<section class="work" id="work">
+<h2 class="title">Our Completed Work</h2>
+<p style="text-align:center;margin-bottom:20px">Take a look at some of the appliance repair work we have completed.</p>
+<div class="work-list" id="worklist"></div>
+</section>
+
+<section class="owner" id="owner">
+<div class="panel">
+<h2 style="text-align:center">Owner Dashboard</h2>
+<p style="text-align:center">Sign in to manage website content, reviews, FAQs, services, contact information, photos, and footer.</p>
+
+<div id="loginarea">
+<form class="form" id="loginform">
+<label>Owner Email</label>
+<input id="owneremail" type="email" required>
+<label>Password</label>
+<input id="ownerpassword" type="password" required>
+<button id="loginbtn">Sign In</button>
+</form>
+<p id="loginmsg"></p>
+</div>
+
+<div id="managearea" hidden>
+<div class="tabs">
+<button class="active" data-tab="homeedit">Homepage</button>
+<button data-tab="servicesedit">Services</button>
+<button data-tab="faqedit">FAQ</button>
+<button data-tab="reviewsedit">Reviews</button>
+<button data-tab="contactedit">Contact</button>
+<button data-tab="photosedit">Photos</button>
+<button data-tab="footeredit">Footer</button>
+</div>
+
+<p id="adminmsg"></p>
+
+<div class="tab active" id="homeedit">
+<h3>Homepage</h3>
+<label>Header tagline</label>
+<input id="etagline">
+<label>Main heading</label>
+<input id="eherotitle">
+<label>Main description</label>
+<textarea id="eherodesc"></textarea>
+<label>Hero image URL</label>
+<input id="eheroimg">
+<button id="savehome">Save Homepage</button>
+</div>
+
+<div class="tab" id="servicesedit">
+<h3>Edit or delete services</h3>
+<div id="serviceadmin"></div>
+<h3>Add service</h3>
+<label>Name</label>
+<input id="newstitle">
+<label>Description</label>
+<textarea id="newsdesc"></textarea>
+<label>Image URL</label>
+<input id="newsimg">
+<button id="addservice">Add Service</button>
+</div>
+
+<div class="tab" id="faqedit">
+<h3>Edit or delete FAQ</h3>
+<div id="faqadmin"></div>
+<h3>Add FAQ</h3>
+<label>Question</label>
+<input id="newq">
+<label>Answer</label>
+<textarea id="newa"></textarea>
+<button id="addfaq">Add FAQ</button>
+</div>
+
+<div class="tab" id="reviewsedit">
+<h3>Manage submitted customer reviews</h3>
+<div id="reviewadmin" class="adminlist"></div>
+<h3>Add a review</h3>
+<label>Name</label>
+<input id="newrname">
+<label>Rating</label>
+<select id="newrrating">
+<option value="5">5 stars</option>
+<option value="4">4 stars</option>
+<option value="3">3 stars</option>
+<option value="2">2 stars</option>
+<option value="1">1 star</option>
+</select>
+<label>Review</label>
+<textarea id="newrtext"></textarea>
+<button id="addreview">Add Review</button>
+</div>
+
+<div class="tab" id="contactedit">
+<h3>Contact information</h3>
+<label>Phone</label>
+<input id="ephone">
+<label>Email</label>
+<input id="eemail">
+<label>Contact description</label>
+<textarea id="econtactdesc"></textarea>
+<button id="savecontact">Save Contact</button>
+</div>
+
+<div class="tab" id="photosedit">
+<h3>Completed work photos</h3>
+<label>Photo title</label>
+<input id="phototitle">
+<label>Choose JPG, PNG, or WebP (max 8 MB)</label>
+<input id="photofile" type="file" accept="image/jpeg,image/png,image/webp">
+<button id="uploadphoto">Upload Photo</button>
+<div id="photoadmin" class="adminlist"></div>
+</div>
+
+<div class="tab" id="footeredit">
+<h3>Edit website footer</h3>
+<label>Business name</label>
+<input id="efbrand">
+<label>Business description</label>
+<textarea id="efdesc"></textarea>
+<label>Short tagline</label>
+<input id="eftagline">
+<label>Quick Links heading</label>
+<input id="efquickheading">
+<label>Contact heading</label>
+<input id="efcontactheading">
+<label>Phone label</label>
+<input id="efphonelabel">
+<label>Email label</label>
+<input id="efemaillabel">
+<label>Copyright text</label>
+<input id="efcopyright">
+<button id="savefooter">Save Footer Text</button>
+
+<h3>Footer links</h3>
+<div id="footerlinkadmin"></div>
+
+<h3>Add a footer link</h3>
+<label>Link text</label>
+<input id="newflabel">
+<label>Link destination (example: #services or https://example.com)</label>
+<input id="newfurl">
+<button id="addfooterlink">Add Footer Link</button>
+</div>
+
+<button class="blue" id="logout">Sign Out</button>
+<button class="blue" id="closeowner">Close Dashboard</button>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="footgrid">
+<div>
+<h3 id="fbrand">Westbound Appliances Repair</h3>
+<p id="fdesc">Professional appliance repair services you can trust.</p>
+<p id="ftagline">Fast • Reliable • Affordable</p>
+</div>
+<div>
+<h3 id="fquickheading">Quick Links</h3>
+<div id="fquicklinks">
+<a href="#services">Services</a>
+<a href="#reviews">Customer Reviews</a>
+<a href="#faq">FAQ</a>
+<a href="#schedule">Schedule</a>
+<a href="#leave-review">Leave a Review</a>
+</div>
+</div>
+<div>
+<h3 id="fcontactheading">Contact Information</h3>
+<p><span id="fphonelabel">Phone:</span> <a id="fphone" href="tel:2792504939">279-250-4939</a></p>
+<p><span id="femaillabel">Email:</span> <a id="femail" href="mailto:westbound.appliance@gmail.com">westbound.appliance@gmail.com</a></p>
+</div>
+</div>
+<p style="text-align:center;border-top:1px solid #ffffff33;margin-top:25px;padding-top:18px">© <span id="year"></span> <span id="fcopyright">Westbound Appliances Repair. All Rights Reserved.</span></p>
+</footer>
+
+<a class="callfloat" id="floatcall" href="tel:2792504939">📞 Call Now</a>
+
+<script type="module">
+import{createClient}from'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+const db=createClient(
+'https://hqoiiodonbwausvywdpv.supabase.co',
+'sb_publishable_60kukxoFKeGRBGQBbCupyw_zYkoI-Au'
+);
+
+const OWNER='westbound.appliance@gmail.com';
+const $=id=>document.getElementById(id);
+
+/* SET THE FORM SUBMISSION RETURN ADDRESS */
+$('appointment-next').value =
+  window.location.origin +
+  window.location.pathname +
+  '?appointment=success#schedule';
+
+/* SHOW CONFIRMATION AFTER RETURNING FROM FORMSUBMIT */
+if(new URLSearchParams(window.location.search).get('appointment')==='success'){
+  $('appt').style.display='none';
+  $('appointment-success').style.display='block';
+  window.addEventListener('load',()=>{
+    $('appointment-success').scrollIntoView({behavior:'smooth'});
+  });
+}
+
+const defaults={
+tagline:'Professional Appliance & Home Repair Services',
+heroTitle:'Expert Appliance Repair Services',
+heroDesc:'Reliable repair services for refrigerators, washers, dryers, ovens, dishwashers, freezers, microwaves, and more. Fast scheduling and trusted local service.',
+heroImg:'https://primary.jwwb.nl/public/z/r/w/temp-zydovnxefzlfjipbysie/img_2915-high-u010gd.jpg?enable-io=true&crop=0.8333%3A1&width=532',
+phone:'279-250-4939',
+email:'westbound.appliance@gmail.com',
+contactDesc:'Call or text us to schedule your appliance repair service.',
+footer:{
+brand:'Westbound Appliances Repair',
+description:'Professional appliance repair services you can trust.',
+tagline:'Fast • Reliable • Affordable',
+quickHeading:'Quick Links',
+contactHeading:'Contact Information',
+phoneLabel:'Phone:',
+emailLabel:'Email:',
+copyright:'Westbound Appliances Repair. All Rights Reserved.',
+links:[
+['Services','#services'],
+['Customer Reviews','#reviews'],
+['FAQ','#faq'],
+['Schedule','#schedule'],
+['Leave a Review','#leave-review']
+]
+},
+services:[
+['Refrigerator Repair','Cooling problems, leaks, compressors, ice makers and more.','https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?auto=format&fit=crop&w=900&q=85'],
+['Washer & Dryer Repair','Fast repair for washing machines, dryers and laundry appliances.','https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?auto=format&fit=crop&w=900&q=85'],
+['Oven & Stove Repair','Heating issues, burners, electrical problems and igniters.','https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=900&q=85'],
+['Dishwasher Repair','Water drainage problems, cleaning issues and maintenance.','https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=900&q=85'],
+['Freezer Repair','Professional diagnostics and freezer cooling repair services.','https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?auto=format&fit=crop&w=900&q=85'],
+['Microwave Repair','Door switches, heating problems and electrical repair solutions.','https://images.unsplash.com/photo-1585659722983-3a675dabf23d?auto=format&fit=crop&w=900&q=85']
+],
+faqs:[
+['What appliances do you repair?','We accept inquiries about refrigerators, washers, dryers, ovens, stoves, dishwashers, freezers, and microwaves.'],
+['How can I schedule an appointment?','Use the appointment form on this website, call us, or send us a text message.'],
+['Do you offer same-day service?','Availability can vary. Contact us to ask about current appointment options.'],
+['How can I ask about pricing?','Contact us with your appliance type and a description of the problem.']
+]
+};
+
+let c=structuredClone(defaults),reviews=[],photos=[];
+
+const msg=(s,bad=false)=>{
+$('adminmsg').textContent=s;
+$('adminmsg').className='status '+(bad?'bad':'ok');
+};
+
+const node=(tag,text)=>{
+let e=document.createElement(tag);
+e.textContent=text??'';
+return e;
+};
+
+const tel=()=>c.phone.replace(/[^0-9+]/g,'');
+
+function renderFooter(){
+let f=c.footer||defaults.footer;
+
+$('fbrand').textContent=f.brand||'';
+$('fdesc').textContent=f.description||'';
+$('ftagline').textContent=f.tagline||'';
+$('fquickheading').textContent=f.quickHeading||'';
+$('fcontactheading').textContent=f.contactHeading||'';
+$('fphonelabel').textContent=f.phoneLabel||'';
+$('femaillabel').textContent=f.emailLabel||'';
+$('fcopyright').textContent=f.copyright||'';
+
+let box=$('fquicklinks');
+box.replaceChildren();
+
+(f.links||[]).forEach(link=>{
+let a=node('a',link[0]);
+a.href=link[1];
+box.append(a);
+});
+}
+
+function render(){
+$('tagline').textContent=c.tagline;
+$('herotitle').textContent=c.heroTitle;
+$('herodesc').textContent=c.heroDesc;
+$('heroimg').src=c.heroImg;
+
+for(let id of ['navcall','herocall','phone','fphone','floatcall']){
+$(id).href='tel:'+tel();
+}
+
+$('herocall').textContent='📞 Call '+c.phone;
+$('phone').textContent=c.phone;
+$('fphone').textContent=c.phone;
+
+for(let id of ['herotext','textlink']){
+$(id).href='sms:'+tel();
+}
+
+$('email').textContent=c.email;
+$('email').href='mailto:'+c.email;
+$('femail').textContent=c.email;
+$('femail').href='mailto:'+c.email;
+$('contactdesc').textContent=c.contactDesc;
+
+renderFooter();
+
+$('serviceslist').replaceChildren();
+c.services.forEach(s=>{
+let a=node('article','');
+a.className='card';
+let im=node('img','');
+im.src=s[2];
+im.alt=s[0];
+a.append(im,node('h3',s[0]),node('p',s[1]));
+$('serviceslist').append(a);
+});
+
+$('faqlist').replaceChildren();
+c.faqs.forEach(f=>{
+let d=node('details','');
+let sm=node('summary',f[0]);
+d.append(sm,node('p',f[1]));
+$('faqlist').append(d);
+});
+}
+
+async function save(){
+let{error}=await db.from('site_content').upsert({
+id:1,
+content:c,
+updated_at:new Date().toISOString()
+});
+if(error)throw error;
+render();
+msg('Saved. Your public website is updated.');
+}
+
+async function loadContent(){
+let{data,error}=await db.from('site_content').select('content').eq('id',1).maybeSingle();
+if(error)console.error(error);
+if(data?.content)c={...structuredClone(defaults),...data.content};
+render();
+}
+
+async function loadReviews(){
+let{data,error}=await db.from('reviews').select('id,name,rating,review_text,created_at').order('created_at',{ascending:false});
+if(error){console.error(error);return}
+reviews=data||[];
+$('reviewslist').replaceChildren();
+
+reviews.forEach(r=>{
+let a=node('article','');
+a.className='card';
+a.append(
+node('p','★'.repeat(r.rating)+'☆'.repeat(5-r.rating)),
+node('p',r.review_text),
+node('h4','— '+r.name)
+);
+$('reviewslist').append(a);
+});
+renderReviewAdmin();
+}
+
+$('reviewform').onsubmit=async e=>{
+e.preventDefault();
+$('rsubmit').disabled=true;
+
+let{error}=await db.from('reviews').insert([{
+name:$('rname').value.trim(),
+rating:+$('rrating').value,
+review_text:$('rtext').value.trim()
+}]);
+
+$('rsubmit').disabled=false;
+
+if(error){
+$('rmsg').textContent='Could not submit review. Please try again.';
+return;
+}
+
+$('reviewform').reset();
+$('rmsg').textContent='Thank you! Your review has been submitted.';
+await loadReviews();
+};
+
+/* Appointment form uses regular multipart submission so pictures can be attached. */
+
+async function loadPhotos(){
+let{data,error}=await db.from('work_photos').select('id,title,image_path,created_at').order('created_at',{ascending:false});
+if(error){console.error(error);return}
+
+photos=data||[];
+$('worklist').replaceChildren();
+
+photos.forEach(p=>{
+let a=node('article','');
+a.className='work-card';
+let im=node('img','');
+im.src=db.storage.from('work-photos').getPublicUrl(p.image_path).data.publicUrl;
+im.alt=p.title;
+a.append(im,node('h3',p.title));
+$('worklist').append(a);
+});
+
+renderPhotoAdmin();
+}
+
+function tabs(id){
+document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.id===id));
+document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));
+}
+
+document.querySelectorAll('.tabs button').forEach(b=>{
+b.onclick=()=>tabs(b.dataset.tab);
+});
+
+function fill(){
+for(let [id,v] of Object.entries({
+etagline:c.tagline,
+eherotitle:c.heroTitle,
+eherodesc:c.heroDesc,
+eheroimg:c.heroImg,
+ephone:c.phone,
+eemail:c.email,
+econtactdesc:c.contactDesc
+}))$(id).value=v;
+
+let f=c.footer||defaults.footer;
+
+for(let [id,v] of Object.entries({
+efbrand:f.brand,
+efdesc:f.description,
+eftagline:f.tagline,
+efquickheading:f.quickHeading,
+efcontactheading:f.contactHeading,
+efphonelabel:f.phoneLabel,
+efemaillabel:f.emailLabel,
+efcopyright:f.copyright
+}))$(id).value=v;
+
+renderServiceAdmin();
+renderFaqAdmin();
+renderReviewAdmin();
+renderPhotoAdmin();
+renderFooterAdmin();
+}
+
+$('savehome').onclick=async()=>{
+c.tagline=$('etagline').value;
+c.heroTitle=$('eherotitle').value;
+c.heroDesc=$('eherodesc').value;
+c.heroImg=$('eheroimg').value;
+try{await save()}catch(e){msg(e.message,true)}
+};
+
+$('savecontact').onclick=async()=>{
+c.phone=$('ephone').value.trim();
+c.email=$('eemail').value.trim();
+c.contactDesc=$('econtactdesc').value;
+try{await save()}catch(e){msg(e.message,true)}
+};
+
+function renderServiceAdmin(){
+let box=$('serviceadmin');
+box.replaceChildren();
+
+c.services.forEach((s,i)=>{
+let w=node('div','');
+w.className='item';
+
+let a=document.createElement('input');
+let b=document.createElement('textarea');
+let im=document.createElement('input');
+
+a.value=s[0];
+b.value=s[1];
+im.value=s[2];
+
+let saveBtn=node('button','Save');
+let del=node('button','Delete');
+del.className='red';
+
+saveBtn.onclick=async()=>{
+c.services[i]=[a.value,b.value,im.value];
+try{await save();renderServiceAdmin()}catch(e){msg(e.message,true)}
+};
+
+del.onclick=async()=>{
+if(confirm('Delete this service?')){
+c.services.splice(i,1);
+try{await save();renderServiceAdmin()}catch(e){msg(e.message,true)}
+}
+};
+
+w.append(a,b,im,saveBtn,del);
+box.append(w);
+});
+}
+
+$('addservice').onclick=async()=>{
+if(!$('newstitle').value.trim())return msg('Enter a service name.',true);
+
+c.services.push([
+$('newstitle').value,
+$('newsdesc').value,
+$('newsimg').value
+]);
+
+try{
+await save();
+$('newstitle').value=$('newsdesc').value=$('newsimg').value='';
+renderServiceAdmin();
+}catch(e){msg(e.message,true)}
+};
+
+function renderFaqAdmin(){
+let box=$('faqadmin');
+box.replaceChildren();
+
+c.faqs.forEach((f,i)=>{
+let w=node('div','');
+w.className='item';
+
+let q=document.createElement('input');
+let a=document.createElement('textarea');
+
+q.value=f[0];
+a.value=f[1];
+
+let s=node('button','Save');
+let d=node('button','Delete');
+d.className='red';
+
+s.onclick=async()=>{
+c.faqs[i]=[q.value,a.value];
+try{await save();renderFaqAdmin()}catch(e){msg(e.message,true)}
+};
+
+d.onclick=async()=>{
+if(confirm('Delete this FAQ?')){
+c.faqs.splice(i,1);
+try{await save();renderFaqAdmin()}catch(e){msg(e.message,true)}
+}
+};
+
+w.append(q,a,s,d);
+box.append(w);
+});
+}
+
+$('addfaq').onclick=async()=>{
+c.faqs.push([$('newq').value,$('newa').value]);
+try{
+await save();
+$('newq').value=$('newa').value='';
+renderFaqAdmin();
+}catch(e){msg(e.message,true)}
+};
+
+function renderReviewAdmin(){
+let box=$('reviewadmin');
+if(!box)return;
+box.replaceChildren();
+
+reviews.forEach(r=>{
+let w=node('div','');
+w.className='item';
+
+let n=document.createElement('input');
+let rating=document.createElement('select');
+let t=document.createElement('textarea');
+
+n.value=r.name;
+t.value=r.review_text;
+
+[5,4,3,2,1].forEach(x=>{
+let o=node('option',x+' stars');
+o.value=x;
+rating.append(o);
+});
+
+rating.value=r.rating;
+
+let s=node('button','Save');
+let d=node('button','Delete');
+d.className='red';
+
+s.onclick=async()=>{
+let{error}=await db.from('reviews').update({
+name:n.value,
+rating:+rating.value,
+review_text:t.value
+}).eq('id',r.id);
+
+if(error)return msg(error.message,true);
+msg('Review updated.');
+await loadReviews();
+};
+
+d.onclick=async()=>{
+if(confirm('Permanently delete this review?')){
+let{error}=await db.from('reviews').delete().eq('id',r.id);
+if(error)return msg(error.message,true);
+msg('Review deleted.');
+await loadReviews();
+}
+};
+
+w.append(node('strong','Customer review'),n,rating,t,s,d);
+box.append(w);
+});
+}
+
+$('addreview').onclick=async()=>{
+let{error}=await db.from('reviews').insert([{
+name:$('newrname').value,
+rating:+$('newrrating').value,
+review_text:$('newrtext').value
+}]);
+
+if(error)return msg(error.message,true);
+
+$('newrname').value=$('newrtext').value='';
+msg('Review added.');
+await loadReviews();
+};
+
+function renderPhotoAdmin(){
+let box=$('photoadmin');
+if(!box)return;
+box.replaceChildren();
+
+photos.forEach(p=>{
+let w=node('div','');
+w.className='item';
+
+let im=node('img','');
+im.src=db.storage.from('work-photos').getPublicUrl(p.image_path).data.publicUrl;
+
+let t=document.createElement('input');
+t.value=p.title;
+
+let s=node('button','Save title');
+let d=node('button','Delete');
+d.className='red';
+
+s.onclick=async()=>{
+let{error}=await db.from('work_photos').update({title:t.value}).eq('id',p.id);
+if(error)return msg(error.message,true);
+msg('Title saved.');
+await loadPhotos();
+};
+
+d.onclick=async()=>{
+if(!confirm('Delete this photo?'))return;
+
+let{error}=await db.from('work_photos').delete().eq('id',p.id);
+if(error)return msg(error.message,true);
+
+await db.storage.from('work-photos').remove([p.image_path]);
+msg('Photo deleted.');
+await loadPhotos();
+};
+
+w.append(im,t,s,d);
+box.append(w);
+});
+}
+
+$('uploadphoto').onclick=async()=>{
+let f=$('photofile').files[0];
+let title=$('phototitle').value.trim();
+
+if(!f||!title)return msg('Enter a title and select a photo.',true);
+
+if(!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>8*1024*1024){
+return msg('Choose JPG, PNG, or WebP under 8 MB.',true);
+}
+
+let ext=f.type==='image/png'?'png':f.type==='image/webp'?'webp':'jpg';
+let path=crypto.randomUUID()+'.'+ext;
+
+let{error}=await db.storage.from('work-photos').upload(path,f,{contentType:f.type});
+if(error)return msg(error.message,true);
+
+let row=await db.from('work_photos').insert([{title,image_path:path}]);
+
+if(row.error){
+await db.storage.from('work-photos').remove([path]);
+return msg(row.error.message,true);
+}
+
+$('phototitle').value=$('photofile').value='';
+msg('Photo uploaded.');
+await loadPhotos();
+};
+
+/* FOOTER EDITOR */
+
+function renderFooterAdmin(){
+let box=$('footerlinkadmin');
+if(!box)return;
+box.replaceChildren();
+
+(c.footer.links||[]).forEach((link,i)=>{
+let w=node('div','');
+w.className='item';
+
+let label=document.createElement('input');
+let url=document.createElement('input');
+
+label.value=link[0];
+url.value=link[1];
+
+let saveBtn=node('button','Save Link');
+let del=node('button','Delete');
+del.className='red';
+
+saveBtn.onclick=async()=>{
+c.footer.links[i]=[label.value.trim(),url.value.trim()];
+try{
+await save();
+renderFooterAdmin();
+}catch(e){msg(e.message,true)}
+};
+
+del.onclick=async()=>{
+if(confirm('Delete this footer link?')){
+c.footer.links.splice(i,1);
+try{
+await save();
+renderFooterAdmin();
+}catch(e){msg(e.message,true)}
+}
+};
+
+w.append(node('strong','Footer link'),label,url,saveBtn,del);
+box.append(w);
+});
+}
+
+$('savefooter').onclick=async()=>{
+c.footer={
+...defaults.footer,
+...(c.footer||{}),
+brand:$('efbrand').value,
+description:$('efdesc').value,
+tagline:$('eftagline').value,
+quickHeading:$('efquickheading').value,
+contactHeading:$('efcontactheading').value,
+phoneLabel:$('efphonelabel').value,
+emailLabel:$('efemaillabel').value,
+copyright:$('efcopyright').value,
+links:c.footer?.links||structuredClone(defaults.footer.links)
+};
+
+try{await save()}catch(e){msg(e.message,true)}
+};
+
+$('addfooterlink').onclick=async()=>{
+let label=$('newflabel').value.trim();
+let url=$('newfurl').value.trim();
+
+if(!label||!url)return msg('Enter link text and destination.',true);
+
+c.footer.links.push([label,url]);
+
+try{
+await save();
+$('newflabel').value=$('newfurl').value='';
+renderFooterAdmin();
+}catch(e){msg(e.message,true)}
+};
+
+function show(s){
+$('loginarea').hidden=s;
+$('managearea').hidden=!s;
+}
+
+$('secret').onclick=async e=>{
+e.preventDefault();
+$('owner').classList.add('open');
+$('owner').scrollIntoView({behavior:'smooth'});
+
+let{data}=await db.auth.getSession();
+
+if(data.session?.user?.email?.toLowerCase()===OWNER){
+show(true);
+fill();
+await Promise.all([loadReviews(),loadPhotos()]);
+}else{
+show(false);
+}
+};
+
+$('closeowner').onclick=()=>$('owner').classList.remove('open');
+
+$('loginform').onsubmit=async e=>{
+e.preventDefault();
+$('loginbtn').disabled=true;
+
+let{data,error}=await db.auth.signInWithPassword({
+email:$('owneremail').value.trim(),
+password:$('ownerpassword').value
+});
+
+$('loginbtn').disabled=false;
+
+if(error){
+$('loginmsg').textContent='Login failed. Check your email and password.';
+return;
+}
+
+if(data.user.email.toLowerCase()!==OWNER){
+await db.auth.signOut();
+$('loginmsg').textContent='This account is not authorized.';
+return;
+}
+
+$('loginmsg').textContent='';
+show(true);
+fill();
+await Promise.all([loadReviews(),loadPhotos()]);
+};
+
+$('logout').onclick=async()=>{
+await db.auth.signOut();
+show(false);
+$('ownerpassword').value='';
+};
+
+db.auth.onAuthStateChange((_e,s)=>{
+if(!s)show(false);
+});
+
+$('year').textContent=new Date().getFullYear();
+
+await loadContent();
+await Promise.all([loadReviews(),loadPhotos()]);
+</script>
+</body>
+</html>
